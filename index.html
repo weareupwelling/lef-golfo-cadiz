@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Life Ennobling Fisheries</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: cabecera navy del marco + vistas por hash; rejilla de fichas en azul hielo, igual que el PDF */
+:root{
+  --bg:#ffffff; --surface:#f5f9fc; --ice:#d4f1f9; --ice-line:#b5e3f0;
+  --navy:#033f8c; --navy-2:#022e68; --on-navy:#ffffff; --on-navy-soft:#a9d8f2;
+  --fg:#0c2d57; --fg-soft:#3f6a94; --muted:#7f9bb7; --line:#dbe6ef;
+  --accent:#00a6cf; --accent-strong:#0077b6;
+  --ok:#1f8a5b; --ok-bg:#dff3e9; --warn:#a86400; --warn-bg:#fcefd6; --bad:#b4372f; --bad-bg:#fbe3e0;
+  --display:"Sora","Avenir Next","Segoe UI",sans-serif;
+  --body:"Figtree","Segoe UI",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#061a33; --surface:#0a2444; --ice:#0e3361; --ice-line:#1a4778;
+  --navy:#04214a; --navy-2:#031a3b; --on-navy:#f2f8ff; --on-navy-soft:#8cc7ea;
+  --fg:#e3f0fb; --fg-soft:#a8c6e2; --muted:#7393b3; --line:#173a63;
+  --accent:#38c6e8; --accent-strong:#62d4f0;
+  --ok:#5fd19b; --ok-bg:#12382a; --warn:#f0b45a; --warn-bg:#3a2a10; --bad:#f08a80; --bad-bg:#3d1a18;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#061a33; --surface:#0a2444; --ice:#0e3361; --ice-line:#1a4778;
+  --navy:#04214a; --navy-2:#031a3b; --on-navy:#f2f8ff; --on-navy-soft:#8cc7ea;
+  --fg:#e3f0fb; --fg-soft:#a8c6e2; --muted:#7393b3; --line:#173a63;
+  --accent:#38c6e8; --accent-strong:#62d4f0;
+  --ok:#5fd19b; --ok-bg:#12382a; --warn:#f0b45a; --warn-bg:#3a2a10; --bad:#f08a80; --bad-bg:#3d1a18;
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.55 var(--body);}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--navy)}
+h1,h2,h3,h4{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.15;color:var(--fg)}
+p{margin:0}
+a{color:var(--accent-strong)}
+button,select,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* Cabecera */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--navy);color:var(--on-navy)}
+.top .wrap{display:flex;align-items:center;gap:24px;padding-block:12px;flex-wrap:wrap}
+.brand{display:flex;flex-direction:column;text-decoration:none;color:var(--on-navy);line-height:1.05}
+.brand b{font-family:var(--display);font-weight:700;font-size:17px;letter-spacing:-.01em}
+.brand small{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--on-navy-soft)}
+nav.main{display:flex;gap:2px;overflow-x:auto;flex:1;min-width:0;scrollbar-width:none}
+nav.main a{white-space:nowrap;color:var(--on-navy-soft);text-decoration:none;padding:7px 11px;border-radius:999px;font-weight:500;font-size:14.5px}
+nav.main a:hover{color:var(--on-navy)}
+nav.main a[aria-current="page"]{background:rgba(255,255,255,.14);color:var(--on-navy)}
+.proto{font:500 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--navy);background:var(--on-navy-soft);padding:6px 9px;border-radius:4px;white-space:nowrap}
+
+/* Secciones */
+main{padding-bottom:64px}
+.view{display:none}
+.view.on{display:block}
+.eyebrow{font:500 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.eyebrow b{color:var(--fg-soft);font-weight:500}
+.pagehead{padding-block:40px 24px;display:grid;gap:12px}
+.pagehead h1{font-size:clamp(28px,4vw,40px);font-weight:600;letter-spacing:-.02em;color:var(--navy)}
+:root[data-theme="dark"] .pagehead h1{color:var(--fg)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .pagehead h1{color:var(--fg)}}
+.lead{max-width:66ch;color:var(--fg-soft);font-size:17px}
+.section{padding-block:28px}
+.section h2{font-size:22px;font-weight:600;margin-bottom:16px}
+.grid{display:grid;gap:16px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.ice{background:var(--ice);border-radius:8px;padding:22px}
+.box{border:1px solid var(--line);border-radius:8px;padding:20px;background:var(--bg)}
+.note{font-size:13px;color:var(--muted)}
+.tag{display:inline-flex;align-items:center;gap:4px;font:500 11.5px/1 var(--mono);padding:5px 7px;border-radius:4px;background:var(--ice);color:var(--fg);border:0;cursor:pointer}
+.tag:hover{background:var(--ice-line)}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px}
+.pill.ok{background:var(--ok-bg);color:var(--ok)} .pill.warn{background:var(--warn-bg);color:var(--warn)} .pill.bad{background:var(--bad-bg);color:var(--bad)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--accent-strong);color:var(--accent-strong);background:transparent;padding:9px 14px;border-radius:6px;font-weight:600;cursor:pointer;text-decoration:none;font-size:14.5px}
+.btn.solid{background:var(--accent-strong);color:var(--bg)}
+.btn:hover{filter:brightness(1.08)}
+
+/* Inicio */
+.hero{background:var(--navy);color:var(--on-navy);position:relative;overflow:hidden}
+.hero .wrap{padding-block:56px 64px;display:grid;gap:20px;position:relative;z-index:1}
+.hero .eyebrow{color:var(--on-navy-soft)}
+.hero h1{color:var(--on-navy);font-size:clamp(44px,8vw,88px);font-weight:600;letter-spacing:-.035em;line-height:.98}
+.hero p{max-width:58ch;color:var(--on-navy-soft);font-size:18px}
+.hero svg.rings{position:absolute;right:-120px;bottom:-160px;width:520px;max-width:none;opacity:.5;pointer-events:none}
+.hero .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.hero .btn{border-color:var(--on-navy-soft);color:var(--on-navy)}
+.hero .btn.solid{background:var(--on-navy);color:var(--navy);border-color:var(--on-navy)}
+.doors a{text-decoration:none;color:inherit;display:grid;gap:8px;align-content:start}
+.doors a:hover h3{color:var(--accent-strong)}
+.doors h3{font-size:19px;font-weight:600}
+.doors p{color:var(--fg-soft);font-size:15px}
+.doors .k{font:500 12px/1 var(--mono);color:var(--accent)}
+
+/* Marco */
+.para h3{font-size:24px;font-weight:600;color:var(--navy);margin:6px 0 10px}
+:root[data-theme="dark"] .para h3{color:var(--fg)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .para h3{color:var(--fg)}}
+.para .num{font:600 40px/1 var(--display);color:var(--navy);opacity:.9}
+:root[data-theme="dark"] .para .num{color:var(--accent)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .para .num{color:var(--accent)}}
+.para p{color:var(--fg-soft);font-size:15px}
+.shift{display:grid;gap:6px}
+.shift .from{color:var(--muted);font-weight:500}
+.shift .arrow{color:var(--accent);font-size:18px;line-height:1}
+.shift .to{font:600 20px/1.2 var(--display);color:var(--navy)}
+:root[data-theme="dark"] .shift .to{color:var(--fg)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .shift .to{color:var(--fg)}}
+.shift p{font-size:14.5px;color:var(--fg-soft);margin-top:6px}
+.domtabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.domtabs button{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:10px 14px;cursor:pointer;text-align:left;display:flex;gap:10px;align-items:baseline}
+.domtabs button b{font:600 20px/1 var(--display);color:var(--accent-strong)}
+.domtabs button span{font-size:14px;color:var(--fg-soft)}
+.domtabs button[aria-selected="true"]{background:var(--ice);border-color:var(--ice-line)}
+.domtabs button[aria-selected="true"] span{color:var(--fg)}
+.dompanel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px}
+@media (max-width:760px){.dompanel{grid-template-columns:1fr}}
+.dompanel .ice h3{font-size:26px;font-weight:600;margin-bottom:12px}
+.dompanel .ice .L{font:700 52px/1 var(--display);color:var(--navy)}
+:root[data-theme="dark"] .dompanel .ice .L{color:var(--accent)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .dompanel .ice .L{color:var(--accent)}}
+.dompanel .ice p{color:var(--fg-soft);font-size:15px}
+.caplist{display:grid;gap:10px}
+.cap{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.cap:last-child{border-bottom:0}
+.cap .id{width:44px;height:44px;border-radius:50%;background:var(--accent);color:var(--bg);display:grid;place-items:center;font:600 13px/1 var(--mono)}
+.cap h4{font-size:16.5px;font-weight:600;margin-bottom:4px}
+.cap p{font-size:14.5px;color:var(--fg-soft)}
+.cap .links{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.linkbtn{background:none;border:0;padding:0;color:var(--accent-strong);font-weight:600;font-size:13.5px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+
+/* Biblioteca */
+.lib{display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px;align-items:start}
+@media (max-width:860px){.lib{grid-template-columns:1fr}}
+.filters{display:grid;gap:14px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 76px)}
+@media (max-width:860px){.filters{position:static;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
+.filters label{display:grid;gap:5px;font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.filters select,.filters input{text-transform:none;letter-spacing:0;font-size:15px;font-weight:400;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:9px 10px;width:100%}
+.reshead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.reshead .count{font:500 13px/1 var(--mono);color:var(--fg-soft)}
+.active{display:flex;gap:6px;flex-wrap:wrap}
+.doc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;padding:18px 0;border-top:1px solid var(--line)}
+.doc h3{font-size:17px;font-weight:600}
+.doc .meta{font-size:13.5px;color:var(--muted);display:flex;gap:6px 14px;flex-wrap:wrap}
+.doc .meta b{color:var(--fg-soft);font-weight:600}
+.doc p{font-size:14.5px;color:var(--fg-soft);grid-column:1/2}
+.doc .tags{display:flex;gap:6px;flex-wrap:wrap;grid-column:1/2;margin-top:4px}
+.doc .open{grid-row:1/3;grid-column:2/3;align-self:start}
+@media (max-width:560px){.doc{grid-template-columns:1fr}.doc .open{grid-row:auto;grid-column:auto;justify-self:start}}
+.empty{padding:40px 0;color:var(--fg-soft)}
+
+/* Proyectos */
+.proj h3{font-size:19px;font-weight:600;margin-bottom:6px}
+.proj p{font-size:14.5px;color:var(--fg-soft)}
+.proj .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.proj .status{margin-bottom:10px}
+.matrixwrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+table.matrix{border-collapse:collapse;font-size:13px;min-width:860px;width:100%}
+.matrix th,.matrix td{border-bottom:1px solid var(--line);border-left:1px solid var(--line);padding:7px 4px;text-align:center}
+.matrix thead th{font:500 11.5px/1.2 var(--mono);color:var(--fg-soft);background:var(--surface)}
+.matrix thead tr:first-child th{font:600 12px/1.25 var(--body);color:var(--fg);padding:10px 6px}
+.matrix tbody th{text-align:left;font-weight:600;padding:9px 12px;border-left:0;white-space:nowrap;background:var(--bg);position:sticky;left:0}
+.matrix td.on{background:var(--accent)}
+.matrix td.on::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--bg)}
+.matrix .dsep{border-left:2px solid var(--ice-line)}
+
+/* Observatorio */
+.status-bar{display:flex;gap:10px 22px;flex-wrap:wrap;align-items:center;font-size:13.5px;color:var(--fg-soft);padding:12px 16px;background:var(--surface);border-radius:8px;border:1px solid var(--line)}
+.live{display:inline-flex;align-items:center;gap:7px;font-weight:600;color:var(--fg)}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 var(--ok);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ok) 60%,transparent)}70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
+@media (prefers-reduced-motion:reduce){.live i{animation:none}}
+.obsmods{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 4px}
+.obsmods button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:7px 13px;cursor:pointer;font-size:14px;color:var(--fg-soft)}
+.obsmods button[aria-pressed="true"]{background:var(--navy);color:var(--on-navy);border-color:var(--navy)}
+.tile{border:1px solid var(--line);border-radius:8px;padding:18px;display:grid;gap:8px;background:var(--bg)}
+.tile .lbl{font-size:13px;font-weight:600;color:var(--fg-soft);display:flex;justify-content:space-between;gap:8px}
+.tile .val{font:600 30px/1 var(--display);font-variant-numeric:tabular-nums;color:var(--fg)}
+.tile .val small{font:500 14px var(--body);color:var(--muted);margin-left:4px}
+.tile .delta{font-size:13px;font-variant-numeric:tabular-nums}
+.tile .src{font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;border-top:1px dashed var(--line);padding-top:8px}
+.tile svg{width:100%;height:56px;display:block}
+.tile .caps{display:flex;gap:5px;flex-wrap:wrap}
+.list{display:grid;gap:0}
+.list .row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14.5px;align-items:center}
+.list .row:last-child{border-bottom:0}
+.list .row span:first-child{min-width:0}
+.list .row small{display:block;color:var(--muted);font-size:12.5px}
+.ci .bar{height:8px;border-radius:4px;background:var(--surface);border:1px solid var(--line);overflow:hidden}
+.ci .bar i{display:block;height:100%;background:var(--accent)}
+.ci .row{display:grid;gap:6px;padding:12px 0;border-bottom:1px solid var(--line)}
+.ci .row:last-child{border-bottom:0}
+.ci .top2{display:flex;justify-content:space-between;gap:10px;font-size:14.5px;align-items:baseline}
+.ci .top2 b{font-weight:600}
+.ci .how{font-size:12.5px;color:var(--muted)}
+
+/* Territorio */
+.terr{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:24px;align-items:start}
+@media (max-width:860px){.terr{grid-template-columns:1fr}}
+.mapbox{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface)}
+.mapbox svg{width:100%;height:auto;display:block}
+.sea{fill:var(--surface)} .land{fill:var(--ice);stroke:var(--ice-line);stroke-width:1.5}
+.iso{fill:none;stroke:var(--line);stroke-dasharray:3 5}
+.portdot{fill:var(--accent-strong);stroke:var(--bg);stroke-width:2.5;cursor:pointer}
+.portdot.sel{fill:var(--navy);r:10}
+:root[data-theme="dark"] .portdot.sel{fill:var(--on-navy)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .portdot.sel{fill:var(--on-navy)}}
+.portlbl{font:600 12.5px var(--body);fill:var(--fg);pointer-events:none}
+.maplbl{font:500 11px var(--mono);fill:var(--muted);letter-spacing:.08em}
+.reserve{fill:var(--accent);opacity:.18;stroke:var(--accent);stroke-dasharray:4 3}
+.portcard h3{font-size:24px;font-weight:600;margin-bottom:4px}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;font-size:14.5px;margin:16px 0}
+.kv dt{color:var(--muted)} .kv dd{margin:0}
+
+/* Voces */
+.voz{display:grid;gap:10px}
+.voz .fmt{font:500 12px/1 var(--mono);color:var(--accent);text-transform:uppercase;letter-spacing:.08em}
+.voz h3{font-size:18px;font-weight:600}
+.voz p{font-size:14.5px;color:var(--fg-soft)}
+.voz .who{font-size:13px;color:var(--muted)}
+
+/* Participa */
+form.prop{display:grid;gap:14px;max-width:640px}
+form.prop label{display:grid;gap:6px;font-size:14px;font-weight:600}
+form.prop input,form.prop select,form.prop textarea{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px;font-weight:400}
+.principles li{margin-bottom:10px;color:var(--fg-soft)}
+.principles li b{color:var(--fg)}
+
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--navy);color:var(--on-navy);padding:12px 18px;border-radius:8px;font-size:14.5px;max-width:calc(100% - 32px);z-index:20}
+footer{border-top:1px solid var(--line);padding-block:24px;font-size:13px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio"><b>Life Ennobling Fisheries</b><small>Golfo de Cádiz</small></a>
+    <nav class="main" aria-label="Secciones">
+      <a href="#inicio">Inicio</a>
+      <a href="#marco">El marco</a>
+      <a href="#biblioteca">Biblioteca</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#observatorio">Observatorio</a>
+      <a href="#territorio">Territorio</a>
+      <a href="#voces">Voces del mar</a>
+      <a href="#participa">Participa</a>
+    </nav>
+    <span class="proto" title="Todos los contenidos y datos son de ejemplo">Prototipo · datos de ejemplo</span>
+  </div>
+</header>
+
+<main>
+<!-- INICIO -->
+<section class="view" id="v-inicio">
+  <div class="hero">
+    <svg class="rings" viewBox="0 0 520 520" aria-hidden="true"><g fill="none" stroke="#38c6e8" stroke-width="1.2"><circle cx="260" cy="260" r="250"/><circle cx="260" cy="260" r="200"/><circle cx="260" cy="260" r="150"/><circle cx="260" cy="260" r="100"/></g></svg>
+    <div class="wrap">
+      <span class="eyebrow">Un marco para el desarrollo de la pesca en el Golfo de Cádiz</span>
+      <h1>Life<br>Ennobling<br>Fisheries</h1>
+      <p>Una pesca que ennoblece la vida de la que depende: la del caladero, la del oficio y la de la comunidad costera. Aquí reunimos los informes, los proyectos y los datos que sostienen ese cambio.</p>
+      <div class="actions">
+        <a class="btn solid" href="#biblioteca">Explorar la biblioteca</a>
+        <a class="btn" href="#observatorio">Ver el observatorio</a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap section">
+    <div class="grid g3 doors">
+      <a href="#marco" class="box"><span class="k">3 paradigmas · 3 cambios · 5 dominios</span><h3>El marco</h3><p>Propiedad, tecnología y valor: los supuestos que cuestionamos y las 20 capacidades que hay que construir.</p></a>
+      <a href="#biblioteca" class="box"><span class="k" id="door-docs">16 documentos</span><h3>Biblioteca</h3><p>Informes, normativa, artículos y actas de talleres, conectados a Google Drive y filtrables por capacidad.</p></a>
+      <a href="#proyectos" class="box"><span class="k">5 proyectos</span><h3>Proyectos</h3><p>De la Cátedra de Pesca a la gestión en tiempo real de la chirla, y qué capacidades activa cada uno.</p></a>
+      <a href="#observatorio" class="box"><span class="k">8 fuentes de datos</span><h3>Observatorio</h3><p>Estado del caladero, actividad de la flota, mercado y gestión vigente, actualizados desde sus fuentes.</p></a>
+      <a href="#territorio" class="box"><span class="k">12 puertos</span><h3>Territorio</h3><p>Del Guadiana al Estrecho: los puertos, sus flotas y sus zonas de gestión en un mapa.</p></a>
+      <a href="#voces" class="box"><span class="k">Saber tradicional</span><h3>Voces del mar</h3><p>Entrevistas, cartografías y diarios de a bordo de patrones y mariscadoras, al mismo nivel que los informes técnicos.</p></a>
+    </div>
+  </div>
+</section>
+
+<!-- MARCO -->
+<section class="view" id="v-marco">
+  <div class="wrap">
+    <div class="pagehead">
+      <span class="eyebrow">01 <b>· Intro</b></span>
+      <h1>Una pesca que ennoblece la vida</h1>
+      <p class="lead">No se trata de mejorar los indicadores de siempre, como toneladas desembarcadas o esfuerzo pesquero, sino de cuestionar los supuestos que los sostienen: qué pensamos sobre la propiedad y el acceso al mar, qué papel le damos a la tecnología y qué reconocemos como valor.</p>
+    </div>
+
+    <div class="section">
+      <span class="eyebrow">02 <b>· Paradigmas</b></span>
+      <div class="grid g3 para" style="margin-top:14px">
+        <div class="ice"><span class="num">01</span><h3>Propiedad</h3><p>¿Vale lo mismo una cuota de pesca que el vínculo de generaciones de una familia con su caladero? ¿Cómo sería organizar el acceso al mar más allá del control?</p></div>
+        <div class="ice"><span class="num">02</span><h3>Tecnología</h3><p>Los datos de los barcos, cruzados con el saber de quien lleva toda la vida leyendo el mar, como invitación a mirarlo con más atención y no como vigilancia.</p></div>
+        <div class="ice"><span class="num">03</span><h3>Valor</h3><p>Cada euro invertido como compromiso con el futuro de la costa, respetando valores que no se comparan: una caja de pescado no es el saber de un patrón.</p></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <span class="eyebrow">03 <b>· Filosofías</b></span>
+      <div class="grid g3" style="margin-top:14px">
+        <div class="box"><h3 style="font-size:19px;margin-bottom:8px">El mar es una red de vida, no un almacén</h3><p class="note" style="font-size:14.5px">Del aislamiento y la escasez a una comunidad costera conectada con el territorio.</p></div>
+        <div class="box"><h3 style="font-size:19px;margin-bottom:8px">Crear valor, no extraerlo</h3><p class="note" style="font-size:14.5px">Sistemas de valor que se crean, se entrelazan y se reparten entre generaciones.</p></div>
+        <div class="box"><h3 style="font-size:19px;margin-bottom:8px">Tecnología que cuida, no que vigila</h3><p class="note" style="font-size:14.5px">Interfaces tejidas de saber y cuidado, tan atentas al mar como a los datos.</p></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <span class="eyebrow">04 <b>· Cambios</b></span>
+      <div class="grid g3" style="margin-top:14px">
+        <div class="box shift"><span class="from">Propiedad</span><span class="arrow">↓</span><span class="to">Custodia</span><p>Del caladero como derecho individual transferible a bien común bajo custodia compartida.</p></div>
+        <div class="box shift"><span class="from">Extraer valor</span><span class="arrow">↓</span><span class="to">Generar valor</span><p>De las reivindicaciones sobre recursos extractivos al cuidado de los bienes comunes.</p></div>
+        <div class="box shift"><span class="from">Gobernanza centralizada</span><span class="arrow">↓</span><span class="to">Cogestión distribuida</span><p>De un único punto de control a la cogestión con cofradías y agentes del territorio.</p></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <span class="eyebrow">05 <b>· Dominios y capacidades</b></span>
+      <p class="lead" style="margin:10px 0 18px;font-size:16px">Cada capacidad funciona también como filtro: abre los documentos, proyectos e indicadores que la trabajan.</p>
+      <div class="domtabs" role="tablist" id="domtabs"></div>
+      <div class="dompanel" id="dompanel"></div>
+    </div>
+  </div>
+</section>
+
+<!-- BIBLIOTECA -->
+<section class="view" id="v-biblioteca">
+  <div class="wrap">
+    <div class="pagehead">
+      <span class="eyebrow">Repositorio <b>· sincronizado con Google Drive</b></span>
+      <h1>Biblioteca</h1>
+      <p class="lead">Informes, normativa, artículos y materiales de proceso del sector pesquero, clasificados con las capacidades del marco. Los archivos viven en Drive; las etiquetas, en el catálogo.</p>
+    </div>
+    <div class="lib">
+      <aside class="filters" aria-label="Filtros">
+        <label for="f-q">Buscar<input id="f-q" type="search" placeholder="Título, fuente, resumen…"></label>
+        <label for="f-dom">Dominio<select id="f-dom"></select></label>
+        <label for="f-cap">Capacidad<select id="f-cap"></select></label>
+        <label for="f-tipo">Tipo de documento<select id="f-tipo"></select></label>
+        <label for="f-terr">Territorio<select id="f-terr"></select></label>
+        <label for="f-esp">Especie<select id="f-esp"></select></label>
+        <label for="f-fuente">Fuente<select id="f-fuente"></select></label>
+      </aside>
+      <div style="min-width:0">
+        <div class="reshead"><span class="count" id="count"></span><div class="active" id="active"></div></div>
+        <div id="results"></div>
+        <p class="note" style="margin-top:20px">Sincronización con Drive de ejemplo: última actualización hoy, 06:00. Los documentos y fuentes de esta lista son ilustrativos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROYECTOS -->
+<section class="view" id="v-proyectos">
+  <div class="wrap">
+    <div class="pagehead">
+      <span class="eyebrow">06 <b>· Proyectos</b></span>
+      <h1>Proyectos</h1>
+      <p class="lead">Cada proyecto es una prueba concreta del marco. La matriz muestra qué capacidades activa cada uno; las asignaciones son una propuesta por validar con el equipo.</p>
+    </div>
+    <div class="grid g3" id="projgrid"></div>
+    <div class="section">
+      <h2>Matriz proyectos × capacidades</h2>
+      <div class="matrixwrap"><table class="matrix" id="matrix"></table></div>
+      <p class="note" style="margin-top:10px">Pulsa un código de capacidad para ver sus documentos en la biblioteca.</p>
+    </div>
+  </div>
+</section>
+
+<!-- OBSERVATORIO -->
+<section class="view" id="v-observatorio">
+  <div class="wrap">
+    <div class="pagehead">
+      <span class="eyebrow">Datos de gestión <b>· en tiempo real</b></span>
+      <h1>Observatorio</h1>
+      <p class="lead">Lo que hoy está pasando en el caladero, la flota, el mercado y la normativa, leído desde fuentes abiertas y desde los propios barcos. Los datos de barcos se publican agregados y con consentimiento.</p>
+    </div>
+    <div class="status-bar">
+      <span class="live"><i></i>Conectado</span>
+      <span>Última lectura: <b id="lastread">hoy</b></span>
+      <span>8 fuentes · 7 activas · 1 pendiente de convenio</span>
+      <span class="pill warn">Valores de ejemplo</span>
+    </div>
+    <div class="obsmods" id="obsmods" role="group" aria-label="Módulos"></div>
+    <div id="obs"></div>
+  </div>
+</section>
+
+<!-- TERRITORIO -->
+<section class="view" id="v-territorio">
+  <div class="wrap">
+    <div class="pagehead">
+      <span class="eyebrow">Golfo de Cádiz <b>· del Guadiana al Estrecho</b></span>
+      <h1>Territorio</h1>
+      <p class="lead">Cada puerto tiene su ficha con su flota, sus pesquerías y los documentos, proyectos e indicadores que le afectan.</p>
+    </div>
+    <div class="terr">
+      <div class="mapbox">
+        <svg viewBox="0 0 840 640" id="map" role="img" aria-label="Esquema del litoral del Golfo de Cádiz con puertos"></svg>
+      </div>
+      <div class="box portcard" id="portcard"></div>
+    </div>
+    <p class="note" style="margin-top:10px">Esquema aproximado, no a escala. En la versión real, mapa con MapLibre y capas de EMODnet (batimetría) y de zonas de gestión.</p>
+  </div>
+</section>
+
+<!-- VOCES -->
+<section class="view" id="v-voces">
+  <div class="wrap">
+    <div class="pagehead">
+      <span class="eyebrow">Capacidades A4 y C4 <b>· experiencia vivida y saber tradicional</b></span>
+      <h1>Voces del mar</h1>
+      <p class="lead">El conocimiento de patrones, mariscadoras y rederas, recogido con su permiso y etiquetado con las mismas capacidades que los informes técnicos, para que aparezca junto a ellos en la biblioteca.</p>
+    </div>
+    <div class="grid g3" id="voces"></div>
+  </div>
+</section>
+
+<!-- PARTICIPA -->
+<section class="view" id="v-participa">
+  <div class="wrap">
+    <div class="pagehead">
+      <span class="eyebrow">Gobernanza <b>· de los datos y los contenidos</b></span>
+      <h1>Participa</h1>
+      <p class="lead">Esta plataforma es un bien común. Aquí se explica quién decide qué se publica y cómo aportar documentos, datos o indicadores.</p>
+    </div>
+    <div class="grid g2">
+      <div class="ice">
+        <h2 style="font-size:20px;margin-bottom:14px">Principios de gobernanza de datos</h2>
+        <ul class="principles" style="padding-left:18px;margin:0">
+          <li><b>Los datos de cada barco son de quien lo trabaja.</b> Se publican agregados y anonimizados, salvo consentimiento expreso.</li>
+          <li><b>Primero para quien aporta.</b> Cada cofradía ve sus propios datos con más detalle que el público.</li>
+          <li><b>Indicadores definidos en común.</b> Los indicadores de piedra angular se acuerdan en talleres, y su método queda publicado.</li>
+          <li><b>Derecho de retirada.</b> Cualquier persona puede pedir que se retire un dato o un testimonio suyo.</li>
+          <li><b>Comité de datos.</b> Cofradías, ciencia y administración revisan cada nueva fuente antes de publicarla.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h2 style="font-size:20px;margin-bottom:14px">Proponer un documento</h2>
+        <form class="prop" id="propform">
+          <label for="p-titulo">Título<input id="p-titulo" required placeholder="Nombre del informe o documento"></label>
+          <label for="p-enlace">Enlace (Drive o web)<input id="p-enlace" placeholder="https://"></label>
+          <label for="p-cap">Capacidad principal<select id="p-cap"></select></label>
+          <label for="p-nota">¿Por qué es relevante?<textarea id="p-nota" rows="3"></textarea></label>
+          <div><button class="btn solid" type="submit">Enviar propuesta</button></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>Life Ennobling Fisheries · Prototipo de arquitectura de información</span><span>Contenidos, documentos y datos de ejemplo</span></div></footer>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+const DOM={
+ A:{n:"Ontología y epistemología",d:"Los valores, el saber y las formas de entender el mundo que dominan la cultura del mar: qué conocimiento se reconoce como válido y qué relato sostenemos sobre el oficio."},
+ B:{n:"Lógica monetaria y de valoración",d:"La teoría de valor que impulsa la inversión y las instituciones del sector. El precio de primera venta es su expresión más visible."},
+ C:{n:"Propiedad, derecho, acceso y gobernanza",d:"Quién tiene derechos sobre el excedente que genera el mar y las normas, de la cuota al reglamento de cofradía, que los hacen cumplir."},
+ D:{n:"Lógica y política institucional",d:"Las instituciones y planes que organizan el sector, de la cofradía a la Secretaría General de Pesca, y sus procesos de participación."},
+ E:{n:"Material, energía y uso del mar",d:"La economía material y ecológica del litoral: el agua, el fondo, los puertos y la energía que mueve la flota."}
+};
+const CAP=[
+ ["A1","Fomentar una mirada relacional del mar","Ver el caladero como una red de relaciones entre especies, generaciones y territorio."],
+ ["A2","Reemplazar el beneficio como objetivo colectivo","Medir el éxito por la capacidad de regeneración de la costa, no por el margen de una marea."],
+ ["A3","Construir voluntad política sostenida","Nombrar los problemas comunes y presentar el oficio como patrimonio vivo."],
+ ["A4","Medidas fenomenológicas del éxito","Medir también la experiencia vivida de quienes trabajan el mar."],
+ ["B1","Demostración de valor sistémico y a largo plazo","Hacer visible el valor sin precio: el saber del patrón, la salud del caladero, la vida de la cofradía."],
+ ["B2","Sistemas monetarios alternativos no fungibles","Bonos y certificados ligados a kilos cogestionados, embarques tutelados o caladeros en parada."],
+ ["B3","Visualización de economías finitas e infinitas","Entender los límites del caladero y la energía, y cultivar lo que crece al compartirse."],
+ ["B4","Narrativas para un sistema financiero regenerativo","Explorar el papel de la financiación en la transición del sector."],
+ ["C1","Modelos alternativos que recuperen el excedente","Cooperativas y cuotas ligadas a buenas prácticas, frente a reglas que premian extraer más."],
+ ["C2","Gobernanza de múltiples actores","Gobernar un caladero entre cofradía, ciencia y administración."],
+ ["C3","Decisiones aumentadas con datos","Sonar, satélite y bitácora electrónica al servicio de decisiones colectivas."],
+ ["C4","Saber tradicional y valor del caladero","Incorporar el saber de patrones y mariscadoras junto al científico, con reconocimiento legal."],
+ ["D1","Alianza entre administración y territorio","Dar capacidad real a la colaboración entre la administración y los agentes locales."],
+ ["D2","Bases para instituciones de gestión planetaria","Instituciones más allá de un estado: las especies migran y el clima cambia."],
+ ["D3","Instrumentos de política reflexivos y basados en datos","Cuotas, vedas y ayudas que se ajustan al estado real del caladero."],
+ ["D4","Procesos de política basados en el lugar","Cocrear políticas desde el contexto geográfico, económico y cultural."],
+ ["E1","Interfaces colaborativas con el entorno físico","Artes selectivas, áreas protegidas, repoblación y custodia común de tramos de costa."],
+ ["E2","Visualización de flujos de materiales y energía","Ver el esfuerzo, el combustible y el estado del caladero, no solo intuirlos."],
+ ["E3","Infraestructura de datos de gestión","Rendición de cuentas de puertos y administraciones sobre los recursos compartidos."],
+ ["E4","Desarrollos multipropósito regenerativos","Reutilizar lonjas, naves y edificios portuarios para frío, obrador, formación y vivienda."]
+].map(([id,t,d])=>({id,t,d,dom:id[0]}));
+const capById=Object.fromEntries(CAP.map(c=>[c.id,c]));
+
+const DOCS=[
+ {t:"Plan de gestión de la chirla en el Golfo de Cádiz",tipo:"Normativa",f:"Junta de Andalucía",y:2025,terr:"Golfo de Cádiz",esp:"Chirla",caps:["C2","C3","D3"],r:"Marco de cierres, cupos y seguimiento de la pesquería de chirla con draga hidráulica."},
+ {t:"Evaluación del estado del stock de chirla",tipo:"Informe técnico",f:"IEO-CSIC",y:2025,terr:"Golfo de Cádiz",esp:"Chirla",caps:["C3","E2"],r:"Resultados de las campañas de muestreo y recomendaciones de gestión para la próxima temporada."},
+ {t:"Informe económico anual de la flota pesquera europea",tipo:"Informe técnico",f:"STECF",y:2025,terr:"UE",esp:"Varias",caps:["B1","B3"],r:"Costes, ingresos y empleo por segmento de flota, con capítulo específico para España."},
+ {t:"Estadísticas de primera venta en lonjas andaluzas",tipo:"Dato o estadística",f:"Junta de Andalucía",y:2026,terr:"Andalucía",esp:"Varias",caps:["B1","E2"],r:"Volumen y precio medio por especie, lonja y mes."},
+ {t:"Acta del taller de cogestión con la flota de arrastre",tipo:"Proceso participativo",f:"Equipo LEF",y:2026,terr:"Sanlúcar de Barrameda",esp:"Gamba blanca",caps:["C2","D1","D4"],r:"Acuerdos y desacuerdos sobre cierres rotativos y horarios de pesca."},
+ {t:"Saber ecológico tradicional en la gestión pesquera: revisión",tipo:"Artículo científico",f:"Universidad",y:2024,terr:"Global",esp:"Varias",caps:["A1","A4","C4"],r:"Revisión de experiencias que integran conocimiento local y ciencia pesquera."},
+ {t:"Indicadores de piedra angular: notas de método",tipo:"Material propio",f:"Equipo LEF",y:2026,terr:"Golfo de Cádiz",esp:"Varias",caps:["A2","A4","B1"],r:"Cómo definir con la comunidad un pequeño conjunto de indicadores de salud del territorio."},
+ {t:"Basuras marinas recogidas por la flota: balance anual",tipo:"Informe técnico",f:"Cofradía",y:2025,terr:"Isla Cristina",esp:"—",caps:["E1","E2","E4"],r:"Toneladas recogidas por tipo de residuo, puerto y arte de pesca."},
+ {t:"Plan de gestión del arrastre en el Golfo de Cádiz",tipo:"Normativa",f:"MAPA",y:2024,terr:"Golfo de Cádiz",esp:"Gamba blanca",caps:["D3","C1"],r:"Esfuerzo máximo, vedas y medidas técnicas para la flota de arrastre de fondo."},
+ {t:"Relevo generacional en la pesca artesanal andaluza",tipo:"Informe técnico",f:"Universidad",y:2025,terr:"Andalucía",esp:"Varias",caps:["A3","E4","D4"],r:"Edad de las tripulaciones, barreras de entrada y propuestas de formación."},
+ {t:"Sensores a bordo: protocolo de datos y consentimiento",tipo:"Material propio",f:"Equipo LEF",y:2026,terr:"Golfo de Cádiz",esp:"Varias",caps:["C3","E3","A4"],r:"Qué mide cada sensor, quién accede a los datos y cómo se agregan antes de publicarse."},
+ {t:"Cartografía participativa de caladeros de artes menores",tipo:"Proceso participativo",f:"Equipo LEF",y:2026,terr:"Barbate",esp:"Pulpo",caps:["A1","C4","D4"],r:"Mapa de caladeros, topónimos y usos dibujado con patrones de artes menores."},
+ {t:"Bonos de custodia: instrumentos de valor no fungibles",tipo:"Material propio",f:"Equipo LEF",y:2026,terr:"Golfo de Cádiz",esp:"Chirla",caps:["B2","B4","C1"],r:"Exploración de certificados ligados a días de parada y kilos cogestionados."},
+ {t:"Gobernanza de stocks compartidos entre España y Portugal",tipo:"Artículo científico",f:"Universidad",y:2024,terr:"Golfo de Cádiz",esp:"Boquerón",caps:["D2","C2"],r:"Coordinación transfronteriza de la gestión del boquerón en el Golfo de Cádiz."},
+ {t:"Consumo de combustible y emisiones de la flota de arrastre",tipo:"Informe técnico",f:"IEO-CSIC",y:2025,terr:"Sanlúcar de Barrameda",esp:"Gamba blanca",caps:["E2","B3"],r:"Litros por kilo desembarcado y opciones de reducción por tipo de barco."},
+ {t:"Zonas de producción de moluscos: estado y cierres",tipo:"Dato o estadística",f:"Junta de Andalucía",y:2026,terr:"Golfo de Cádiz",esp:"Chirla",caps:["C3","D3"],r:"Histórico de aperturas y cierres por biotoxinas y por gestión."}
+];
+
+const PROJ=[
+ {n:"Cátedra de Pesca",d:"Espacio estable de formación e investigación entre universidad, cofradías y administración.",st:["ok","En marcha"],caps:["A1","A3","A4","B3","D4"]},
+ {n:"Reciclaje de basuras marinas",d:"La flota recoge los residuos que salen en las redes y el puerto los convierte en materia prima.",st:["ok","En marcha"],caps:["B2","E1","E2","E4"]},
+ {n:"Living Fisheries",d:"Sensores instalados en barcos que miden temperatura, profundidad y capturas, con datos propiedad de la flota.",st:["warn","Piloto"],caps:["A4","C3","D3","E2","E3"]},
+ {n:"Cornerstone Indicators",d:"Indicadores de piedra angular definidos con la comunidad para medir la salud del territorio.",st:["warn","Diseño"],caps:["A2","A4","B1","D3"]},
+ {n:"Real Time Management · chirla",d:"Gestión adaptativa de la chirla con cierres y aperturas según el muestreo en tiempo real.",st:["ok","En marcha"],caps:["C2","C3","D3","E1"]}
+];
+
+/* ---------- utilidades ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let toastT;
+function toast(m){const t=$("#toast");t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,3200)}
+const capTag=id=>`<button class="tag" data-cap="${id}" title="${esc(capById[id].t)}">${id}</button>`;
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-cap]");
+  if(b){e.preventDefault();openLibrary({cap:b.dataset.cap});}
+});
+
+/* ---------- router ---------- */
+const VIEWS=["inicio","marco","biblioteca","proyectos","observatorio","territorio","voces","participa"];
+function route(){
+  const h=(location.hash||"#inicio").slice(1);
+  const v=VIEWS.includes(h)?h:"inicio";
+  VIEWS.forEach(x=>$("#v-"+x).classList.toggle("on",x===v));
+  document.querySelectorAll("nav.main a").forEach(a=>{if(a.getAttribute("href")==="#"+v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  window.scrollTo({top:0});
+}
+addEventListener("hashchange",route);
+
+/* ---------- marco ---------- */
+let curDom="A";
+function renderDom(){
+  $("#domtabs").innerHTML=Object.entries(DOM).map(([k,v])=>`<button role="tab" aria-selected="${k===curDom}" data-dom="${k}"><b>${k}</b><span>${v.n}</span></button>`).join("");
+  const caps=CAP.filter(c=>c.dom===curDom);
+  $("#dompanel").innerHTML=`<div class="ice"><div class="L">${curDom}</div><h3>${DOM[curDom].n}</h3><p>${DOM[curDom].d}</p></div>
+  <div class="caplist">${caps.map(c=>{
+    const nd=DOCS.filter(d=>d.caps.includes(c.id)).length;
+    const pr=PROJ.filter(p=>p.caps.includes(c.id)).map(p=>p.n);
+    return `<div class="cap"><span class="id">${c.id}</span><div><h4>${c.t}</h4><p>${c.d}</p>
+      <div class="links"><button class="linkbtn" data-cap="${c.id}">${nd} documento${nd===1?"":"s"}</button>
+      ${pr.length?`<span class="note">· Proyectos: ${pr.join(", ")}</span>`:`<span class="note">· Sin proyecto asociado todavía</span>`}</div></div></div>`}).join("")}</div>`;
+}
+$("#domtabs").addEventListener("click",e=>{const b=e.target.closest("[data-dom]");if(b){curDom=b.dataset.dom;renderDom()}});
+
+/* ---------- biblioteca ---------- */
+const F={q:"",dom:"",cap:"",tipo:"",terr:"",esp:"",fuente:""};
+const uniq=k=>[...new Set(DOCS.map(d=>d[k]))].filter(x=>x&&x!=="—").sort((a,b)=>a.localeCompare(b,"es"));
+function fillSelect(id,label,opts){$(id).innerHTML=`<option value="">${label}</option>`+opts.map(([v,t])=>`<option value="${esc(v)}">${esc(t)}</option>`).join("")}
+function initFilters(){
+  fillSelect("#f-dom","Todos",Object.entries(DOM).map(([k,v])=>[k,k+" · "+v.n]));
+  fillSelect("#f-cap","Todas",CAP.map(c=>[c.id,c.id+" · "+c.t]));
+  fillSelect("#f-tipo","Todos",uniq("tipo").map(x=>[x,x]));
+  fillSelect("#f-terr","Todos",uniq("terr").map(x=>[x,x]));
+  fillSelect("#f-esp","Todas",uniq("esp").map(x=>[x,x]));
+  fillSelect("#f-fuente","Todas",uniq("f").map(x=>[x,x]));
+  fillSelect("#p-cap","Elige una",CAP.map(c=>[c.id,c.id+" · "+c.t]));
+  ["dom","cap","tipo","terr","esp","fuente"].forEach(k=>$("#f-"+k).addEventListener("change",e=>{F[k]=e.target.value;renderLib()}));
+  $("#f-q").addEventListener("input",e=>{F.q=e.target.value;renderLib()});
+  $("#door-docs").textContent=DOCS.length+" documentos";
+}
+function renderLib(){
+  const q=F.q.trim().toLowerCase();
+  const res=DOCS.filter(d=>(!F.dom||d.caps.some(c=>c[0]===F.dom))&&(!F.cap||d.caps.includes(F.cap))&&(!F.tipo||d.tipo===F.tipo)&&(!F.terr||d.terr===F.terr)&&(!F.esp||d.esp===F.esp)&&(!F.fuente||d.f===F.fuente)&&(!q||(d.t+" "+d.r+" "+d.f).toLowerCase().includes(q))).sort((a,b)=>b.y-a.y);
+  $("#count").textContent=`${res.length} de ${DOCS.length} documentos`;
+  const names={dom:"Dominio",cap:"Capacidad",tipo:"Tipo",terr:"Territorio",esp:"Especie",fuente:"Fuente"};
+  const act=Object.keys(names).filter(k=>F[k]).map(k=>`<button class="tag" data-clear="${k}">${names[k]}: ${esc(F[k])} ✕</button>`);
+  if(act.length)act.push(`<button class="linkbtn" data-clear="all">Quitar filtros</button>`);
+  $("#active").innerHTML=act.join("");
+  $("#results").innerHTML=res.length?res.map(d=>`<article class="doc">
+    <h3>${esc(d.t)}</h3>
+    <div class="meta"><span><b>${d.tipo}</b></span><span>${d.f}</span><span>${d.y}</span><span>${d.terr}</span>${d.esp!=="—"?`<span>${d.esp}</span>`:""}</div>
+    <p>${esc(d.r)}</p>
+    <div class="tags">${d.caps.map(capTag).join("")}</div>
+    <button class="btn open" data-drive>Abrir en Drive</button></article>`).join("")
+    :`<p class="empty">Ningún documento cumple estos filtros. Prueba a quitar alguno.</p>`;
+}
+$("#active").addEventListener("click",e=>{const b=e.target.closest("[data-clear]");if(!b)return;e.stopPropagation();
+  const k=b.dataset.clear;(k==="all"?Object.keys(F):[k]).forEach(x=>{F[x]="";const el=$("#f-"+x);if(el)el.value=""});renderLib()});
+$("#results").addEventListener("click",e=>{if(e.target.closest("[data-drive]"))toast("En la versión real, este botón abre el archivo en Google Drive.")});
+function openLibrary(set){Object.keys(F).forEach(k=>{F[k]=set[k]||"";const el=$("#f-"+k);if(el)el.value=F[k]});renderLib();location.hash="#biblioteca";}
+
+/* ---------- proyectos ---------- */
+function renderProj(){
+  $("#projgrid").innerHTML=PROJ.map(p=>`<div class="box proj"><div class="status"><span class="pill ${p.st[0]}">${p.st[1]}</span></div><h3>${p.n}</h3><p>${p.d}</p><div class="tags">${p.caps.map(capTag).join("")}</div></div>`).join("");
+  let h=`<thead><tr><th rowspan="2" style="background:var(--surface)"></th>${Object.entries(DOM).map(([k,v])=>`<th colspan="4" class="dsep">${k} · ${v.n}</th>`).join("")}</tr><tr>${CAP.map((c,i)=>`<th class="${i%4===0?"dsep":""}"><button class="linkbtn" style="font:inherit;text-decoration:none" data-cap="${c.id}" title="${esc(c.t)}">${c.id}</button></th>`).join("")}</tr></thead><tbody>`;
+  h+=PROJ.map(p=>`<tr><th>${p.n}</th>${CAP.map((c,i)=>`<td class="${p.caps.includes(c.id)?"on":""} ${i%4===0?"dsep":""}" title="${p.caps.includes(c.id)?esc(p.n+" activa "+c.id):""}"></td>`).join("")}</tr>`).join("");
+  $("#matrix").innerHTML=h+"</tbody>";
+}
+
+/* ---------- observatorio ---------- */
+const MODS=[["todo","Todo"],["caladero","Estado del caladero"],["flota","Actividad de la flota"],["mercado","Mercado"],["entorno","Entorno"],["gestion","Gestión vigente"],["ci","Indicadores de piedra angular"]];
+let curMod="todo";
+const TILES=[
+ {m:"entorno",l:"Temperatura superficial del mar",v:"21,4",u:"°C",dl:"+0,6 °C sobre la media del mes",dc:"warn",s:[19.8,20.1,20.0,20.4,20.6,20.5,20.9,21.0,20.8,21.2,21.1,21.4],src:"Copernicus Marine",fr:"Diaria",caps:["E2","D3"]},
+ {m:"entorno",l:"Clorofila-a (productividad)",v:"0,82",u:"mg/m³",dl:"Dentro del rango habitual",dc:"ok",s:[1.1,1.0,.95,.9,.86,.92,.88,.84,.8,.83,.79,.82],src:"Copernicus Marine",fr:"Diaria",caps:["E2"]},
+ {m:"entorno",l:"Altura de ola · boya Golfo de Cádiz",v:"1,3",u:"m",dl:"Buen tiempo para faenar",dc:"ok",s:[.8,1.1,1.6,2.2,1.9,1.4,1.0,.9,1.2,1.5,1.4,1.3],src:"Puertos del Estado",fr:"Horaria",caps:["E2"]},
+ {m:"flota",l:"Esfuerzo pesquero aparente",v:"1.240",u:"h/semana",dl:"−8 % respecto a la semana anterior",dc:"ok",s:[1420,1380,1350,1400,1460,1390,1310,1280,1350,1300,1348,1240],src:"Global Fishing Watch",fr:"~72 h de retraso",caps:["C3","E2"]},
+ {m:"flota",l:"Barcos con sensores Living Fisheries",v:"14",u:"barcos",dl:"Datos agregados por zona",dc:"ok",s:[4,4,6,6,8,9,9,11,12,12,13,14],src:"Sensores propios",fr:"Tiempo real",caps:["C3","E3","A4"]},
+ {m:"mercado",l:"Precio medio de primera venta · chirla",v:"5,90",u:"€/kg",dl:"+4 % en el último mes",dc:"ok",s:[5.1,5.3,5.2,5.4,5.6,5.5,5.5,5.7,5.6,5.8,5.7,5.9],src:"Junta de Andalucía",fr:"Semanal",caps:["B1","B3"]},
+ {m:"mercado",l:"Desembarcos · gamba blanca (Sanlúcar)",v:"18,6",u:"t/mes",dl:"−12 % interanual",dc:"bad",s:[24,23,22,22,21,20,21,19,20,19,19.5,18.6],src:"Junta de Andalucía",fr:"Mensual",caps:["B1","E2"]},
+ {m:"caladero",l:"Biomasa de chirla sobre el umbral de gestión",v:"112",u:"% del umbral",dl:"Por encima del umbral de apertura",dc:"ok",s:[84,88,91,95,97,99,101,104,106,108,110,112],src:"Muestreo RTM chirla",fr:"Quincenal",caps:["C2","C3","D3"]},
+ {m:"caladero",l:"Talla media de captura · chirla",v:"26,1",u:"mm",dl:"Por encima de la talla mínima",dc:"ok",s:[25.2,25.4,25.3,25.6,25.8,25.7,25.9,26.0,25.9,26.2,26.0,26.1],src:"Muestreo RTM chirla",fr:"Quincenal",caps:["C3","E1"]}
+];
+const ZONAS=[["Isla Cristina – Ayamonte","Chirla y coquina","ok","Abierta"],["Punta Umbría – Mazagón","Chirla","bad","Cerrada por biotoxinas"],["Matalascañas – Sanlúcar","Chirla y coquina","warn","Cierre de gestión"],["Bahía de Cádiz","Almeja y berberecho","ok","Abierta"]];
+const NORMA=[["Orden de veda temporal del arrastre en el Golfo de Cádiz","BOE","Hace 3 días"],["Resolución de cierre de la zona Punta Umbría – Mazagón","BOJA","Hace 5 días"],["Modificación del plan de gestión del cerco","BOE","Hace 2 semanas"]];
+const CI=[["Jóvenes que entran al oficio","8 en 2026 · objetivo acordado: 15",53,"Registro de cofradías + encuesta anual"],["Días de parada voluntaria acordados","42 de 60 días previstos",70,"Acuerdos de cogestión"],["Confianza en la cogestión","3,4 sobre 5 · encuesta en 6 puertos",68,"Encuesta propia, semestral"],["Basura marina retirada por la flota","31 t en lo que va de año",62,"Proyecto de reciclaje"],["Kilos vendidos con trazabilidad de origen","27 % del total",27,"Lonjas + certificación"]];
+
+function spark(s,cls){
+  const w=300,h=56,p=4,mn=Math.min(...s),mx=Math.max(...s),r=(mx-mn)||1;
+  const pts=s.map((v,i)=>[p+i*(w-2*p)/(s.length-1),h-p-(v-mn)/r*(h-2*p)]);
+  const line=pts.map((q,i)=>(i?"L":"M")+q[0].toFixed(1)+" "+q[1].toFixed(1)).join(" ");
+  const last=pts[pts.length-1];
+  return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true">
+   <line x1="0" x2="${w}" y1="${h/2}" y2="${h/2}" stroke="var(--line)" stroke-dasharray="2 4"/>
+   <path d="${line} L${last[0]} ${h} L${pts[0][0]} ${h} Z" fill="var(--accent)" opacity=".12"/>
+   <path d="${line}" fill="none" stroke="var(--accent-strong)" stroke-width="2" vector-effect="non-scaling-stroke"/>
+   <circle cx="${last[0]}" cy="${last[1]}" r="3.5" fill="var(--accent-strong)"/></svg>`;
+}
+const tileHTML=t=>`<div class="tile"><div class="lbl"><span>${t.l}</span></div><div class="val">${t.v}<small>${t.u}</small></div>
+  <div class="delta"><span class="pill ${t.dc}">${t.dl}</span></div>${spark(t.s)}
+  <div class="caps">${t.caps.map(capTag).join("")}</div>
+  <div class="src"><span>Fuente: ${t.src}</span><span>${t.fr}</span></div></div>`;
+function renderObs(){
+  $("#obsmods").innerHTML=MODS.map(([k,n])=>`<button aria-pressed="${k===curMod}" data-mod="${k}">${n}</button>`).join("");
+  const show=m=>curMod==="todo"||curMod===m;
+  let h="";
+  const tiles=TILES.filter(t=>show(t.m));
+  if(tiles.length)h+=`<div class="section"><div class="grid g3">${tiles.map(tileHTML).join("")}</div></div>`;
+  if(show("gestion")){
+    h+=`<div class="section"><h2>Gestión vigente</h2><div class="grid g2">
+    <div class="box"><h3 style="font-size:16px;margin-bottom:6px">Zonas de producción de moluscos</h3><div class="list">${ZONAS.map(z=>`<div class="row"><span>${z[0]}<small>${z[1]}</small></span><span class="pill ${z[2]}">${z[3]}</span></div>`).join("")}</div>
+    <p class="note" style="margin-top:10px">Fuente: Junta de Andalucía · al momento de cada cambio · ${capTag("C3")} ${capTag("D3")}</p></div>
+    <div class="box"><h3 style="font-size:16px;margin-bottom:6px">Normativa reciente</h3><div class="list">${NORMA.map(n=>`<div class="row"><span>${n[0]}<small>${n[1]}</small></span><span class="note">${n[2]}</span></div>`).join("")}</div>
+    <p class="note" style="margin-top:10px">Fuente: BOE y BOJA filtrados por pesca · diaria · ${capTag("D3")}</p></div></div></div>`;
+  }
+  if(show("ci")){
+    h+=`<div class="section"><h2>Indicadores de piedra angular</h2><div class="grid g2"><div class="box ci">${CI.map(c=>`<div class="row"><div class="top2"><b>${c[0]}</b><span class="note">${c[1]}</span></div><div class="bar"><i style="width:${c[2]}%"></i></div><span class="how">Cómo se mide: ${c[3]}</span></div>`).join("")}</div>
+    <div class="ice"><h3 style="font-size:18px;margin-bottom:10px">Indicadores que decide la comunidad</h3><p style="color:var(--fg-soft);font-size:15px">Estos indicadores no vienen de una fuente oficial. Se acuerdan en talleres con cofradías, mariscadoras y administración, y miden lo que el territorio considera una vida buena en el puerto: relevo, confianza, cuidado del caladero. Cada uno publica su método y quién lo definió.</p>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:14px">${["A2","A4","B1","D3"].map(capTag).join("")}</div></div></div></div>`;
+  }
+  $("#obs").innerHTML=h;
+}
+$("#obsmods").addEventListener("click",e=>{const b=e.target.closest("[data-mod]");if(b){curMod=b.dataset.mod;renderObs()}});
+
+/* ---------- territorio ---------- */
+const PORTS=[
+ {n:"Ayamonte",x:80,y:86,ar:"Cerco, artes menores, marisqueo",esp:"Boquerón, sardina, chirla",lx:-6,ly:-14,a:"end"},
+ {n:"Isla Cristina",x:118,y:92,ar:"Cerco, arrastre, draga hidráulica",esp:"Chirla, boquerón, gamba",lx:0,ly:26,a:"middle"},
+ {n:"Punta Umbría",x:250,y:104,ar:"Draga hidráulica, artes menores",esp:"Chirla, coquina",lx:0,ly:26,a:"middle"},
+ {n:"Huelva",x:268,y:64,ar:"Arrastre, cerco",esp:"Gamba blanca, choco",lx:12,ly:-8,a:"start"},
+ {n:"Mazagón",x:322,y:122,ar:"Artes menores",esp:"Choco, acedía",lx:10,ly:-10,a:"start"},
+ {n:"Sanlúcar de Barrameda",x:500,y:279,ar:"Arrastre, artes menores",esp:"Langostino, gamba blanca, acedía",lx:14,ly:-6,a:"start"},
+ {n:"Chipiona",x:468,y:298,ar:"Artes menores, marisqueo",esp:"Acedía, corvina",lx:-12,ly:6,a:"end"},
+ {n:"Rota",x:494,y:352,ar:"Artes menores",esp:"Pulpo, choco",lx:-12,ly:4,a:"end"},
+ {n:"El Puerto de Santa María",x:550,y:362,ar:"Arrastre, cerco",esp:"Gamba blanca, merluza",lx:14,ly:-4,a:"start"},
+ {n:"Cádiz",x:522,y:394,ar:"Artes menores, arrastre",esp:"Choco, urta, pulpo",lx:-12,ly:12,a:"end"},
+ {n:"Conil",x:604,y:504,ar:"Artes menores, almadraba",esp:"Atún rojo, pulpo",lx:-12,ly:8,a:"end"},
+ {n:"Barbate",x:672,y:550,ar:"Cerco, artes menores, almadraba",esp:"Atún rojo, caballa, pulpo",lx:-12,ly:12,a:"end"}
+];
+let curPort="Sanlúcar de Barrameda";
+function renderMap(){
+  const land="M0 60 L80 86 L118 92 L180 96 L250 104 L300 112 L322 122 L380 150 L420 182 L462 236 L500 279 L468 298 L478 330 L494 352 L550 362 L534 380 L522 394 L556 432 L604 504 L672 550 L740 592 L800 626 L840 632 L840 0 L0 0 Z";
+  $("#map").innerHTML=`<rect class="sea" width="840" height="640"/>
+   <path class="iso" d="M0 150 L120 160 L260 175 L380 230 L430 300 L440 380 L500 470 L580 560 L660 610 L720 640"/>
+   <path class="iso" d="M0 260 L140 280 L280 300 L360 370 L380 460 L440 560 L500 640"/>
+   <path class="land" d="${land}"/>
+   <ellipse class="reserve" cx="482" cy="262" rx="34" ry="22"/>
+   <text class="maplbl" x="350" y="250" text-anchor="end">RESERVA DE PESCA</text><text class="maplbl" x="350" y="264" text-anchor="end">DEL GUADALQUIVIR</text>
+   <text class="maplbl" x="180" y="420">GOLFO DE CÁDIZ</text>
+   <text class="maplbl" x="215" y="196">−50 m</text><text class="maplbl" x="250" y="318">−200 m</text>
+   <text class="maplbl" x="640" y="200">HUELVA · CÁDIZ</text>
+   ${PORTS.map(p=>`<g><circle class="portdot ${p.n===curPort?"sel":""}" cx="${p.x}" cy="${p.y}" r="7" data-port="${esc(p.n)}" tabindex="0" role="button" aria-label="${esc(p.n)}"><title>${esc(p.n)}</title></circle>
+   <text class="portlbl" x="${p.x+p.lx}" y="${p.y+p.ly}" text-anchor="${p.a}">${esc(p.n)}</text></g>`).join("")}`;
+  const p=PORTS.find(x=>x.n===curPort);
+  const docs=DOCS.filter(d=>d.terr===p.n);
+  const docsG=DOCS.filter(d=>d.terr==="Golfo de Cádiz").length;
+  $("#portcard").innerHTML=`<span class="eyebrow">Ficha de puerto</span><h3 style="margin-top:8px">${p.n}</h3>
+   <dl class="kv"><dt>Artes</dt><dd>${p.ar}</dd><dt>Especies</dt><dd>${p.esp}</dd><dt>Documentos</dt><dd>${docs.length} propios · ${docsG} de todo el Golfo</dd></dl>
+   ${docs.length?`<div class="list">${docs.map(d=>`<div class="row"><span>${esc(d.t)}<small>${d.tipo} · ${d.y}</small></span></div>`).join("")}</div>`:`<p class="note">Todavía no hay documentos específicos de este puerto.</p>`}
+   <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="portlib">Ver en la biblioteca</button></div>
+   <p class="note" style="margin-top:12px">Artes y especies orientativos, por validar con cada cofradía.</p>`;
+  $("#portlib").onclick=()=>openLibrary({terr:docs.length?p.n:"Golfo de Cádiz"});
+}
+$("#map").addEventListener("click",e=>{const c=e.target.closest("[data-port]");if(c){curPort=c.dataset.port;renderMap()}});
+$("#map").addEventListener("keydown",e=>{const c=e.target.closest("[data-port]");if(c&&(e.key==="Enter"||e.key===" ")){e.preventDefault();curPort=c.dataset.port;renderMap()}});
+
+/* ---------- voces ---------- */
+const VOCES=[
+ {f:"Entrevista en audio",t:"Leer el agua antes que el sonar",d:"Un patrón de arrastre explica qué señales del mar le indican dónde está la gamba, y cómo han cambiado en 30 años.",w:"Formato de ejemplo · Sanlúcar de Barrameda",c:["A1","C4"]},
+ {f:"Cartografía participativa",t:"El mapa de los nombres del caladero",d:"Topónimos, piedras y fondos que solo conocen quienes faenan allí, dibujados sobre la carta náutica.",w:"Formato de ejemplo · Barbate",c:["A1","C4","D4"]},
+ {f:"Diario de a bordo",t:"Una semana de marisqueo a pie",d:"Fotos y notas de voz de una mariscadora sobre mareas, cierres y precios durante una semana.",w:"Formato de ejemplo · Isla Cristina",c:["A4","B1"]},
+ {f:"Conversación entre generaciones",t:"El oficio que heredé y el que dejaré",d:"Un padre y una hija hablan del relevo, la vivienda en el puerto y lo que significa una vida buena en la mar.",w:"Formato de ejemplo · Chipiona",c:["A3","A4","E4"]},
+ {f:"Taller grabado",t:"¿Qué es un buen año para el puerto?",d:"Síntesis de un taller en la cofradía donde se acordaron los primeros indicadores de piedra angular.",w:"Formato de ejemplo · Punta Umbría",c:["A2","C2"]},
+ {f:"Fotografía documental",t:"Las manos de la lonja",d:"Serie fotográfica sobre los oficios de tierra: rederas, subastadores, mecánicos y neveros.",w:"Formato de ejemplo · Huelva",c:["A4","B3"]}
+];
+function renderVoces(){$("#voces").innerHTML=VOCES.map(v=>`<div class="box voz"><span class="fmt">${v.f}</span><h3>${v.t}</h3><p>${v.d}</p><span class="who">${v.w}</span><div style="display:flex;gap:6px;flex-wrap:wrap">${v.c.map(capTag).join("")}</div></div>`).join("")}
+
+$("#propform").addEventListener("submit",e=>{e.preventDefault();toast("Prototipo: la propuesta no se envía. En la versión real llega al comité editorial.");e.target.reset()});
+
+const d=new Date();$("#lastread").textContent="hoy, "+String(d.getHours()).padStart(2,"0")+":"+(d.getMinutes()<30?"00":"30");
+initFilters();renderDom();renderLib();renderProj();renderObs();renderMap();renderVoces();route();
+</script>
+</body>
+</html>
